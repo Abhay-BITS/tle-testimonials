@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TLE Eliminators · Our Testimonials</title>
+<link rel="icon" href="assets/tle-logo.svg" type="image/svg+xml">
+<script>
+  (() => { const t = new URLSearchParams(location.search).get('theme') || localStorage.getItem('lw-theme') || 'light';
+           document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light'; })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* ── Page shell: a stand-in for tle-eliminators.com so the section can be judged in context ── */
+:root{ --tle-blue:#236AF2; --ink:#1F2937; --ink-2:#374151; --muted:#4B5563; --line:#E5E7EB; --page:#F1F5F9; --li:#0A66C2;
+        --card:#fff; --tag:#0A66C2; --link:#1A56D6; --media-line:#EEF0F3; --media-bg:#F8FAFC; --ph-bg:#E8EEFC; --ph-ink:#236AF2;
+        --arrow-hover-line:#C9D9FB; --img-filter:none; }
+/* dark: the same values tle-eliminators.com uses when it sets data-theme="dark" on <html> */
+html[data-theme="dark"]{ --ink:#F3F4F6; --ink-2:#D1D5DB; --muted:#9CA3AF; --line:#313131; --page:#0D0D0D;
+        --card:#161616; --tag:#70B5F9; --link:#5B93FF; --media-line:#2A2A2A; --media-bg:#1C1C1C; --ph-bg:rgba(35,106,242,.2); --ph-ink:#8DB4FF;
+        --arrow-hover-line:#2F4F8F; --img-filter:brightness(.88); color-scheme:dark; }
+/* dark mode, "Bright cards" on: page stays dark, cards switch back to the light palette */
+html[data-theme="dark"] .lw[data-cards="light"] :is(.lw-card,.lw-arrow){
+        --card:#fff; --ink:#1F2937; --ink-2:#374151; --line:#E5E7EB; --tag:#0A66C2; --link:#1A56D6; --media-line:#EEF0F3;
+        --media-bg:#F8FAFC; --ph-bg:#E8EEFC; --ph-ink:#236AF2; --arrow-hover-line:#C9D9FB; --img-filter:none; color-scheme:light; }
+html[data-theme="dark"] .lw[data-cards="light"] .lw-card{ border-color:transparent; box-shadow:0 1px 2px rgba(0,0,0,.4); }
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--page);color:var(--ink);-webkit-font-smoothing:antialiased}
+.nav{max-width:1300px;margin:0 auto;height:68px;padding:0 20px;display:flex;align-items:center;justify-content:space-between}
+.nav .brand{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;color:var(--ink);text-decoration:none}
+.nav .brand img{width:32px;height:32px}
+.nav .links{display:flex;gap:42px;font-size:15px}
+.nav .links a{color:var(--ink);text-decoration:none}
+.nav .cta{display:flex;gap:12px;align-items:center}
+.btn{font:600 13px Inter,sans-serif;border-radius:4px;padding:7px 13px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn-outline{border:1px solid var(--tle-blue);color:var(--ink);background:var(--card)}
+.theme-btn{width:34px;height:34px;border-radius:6px;border:0;background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.theme-btn svg{width:20px;height:20px}
+.theme-btn .sun,html[data-theme="dark"] .theme-btn .moon{display:none}
+html[data-theme="dark"] .theme-btn .sun{display:block}
+.btn-solid{border:1px solid var(--tle-blue);background:var(--tle-blue);color:#fff}
+.page-foot{max-width:1300px;margin:0 auto;padding:40px 20px 60px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+@media (max-width:860px){.nav .links{display:none}}
+
+/* ════════════════════════════════════════════════════════════════
+   Our Testimonials: the section itself. Everything is scoped to .lw-*
+   ════════════════════════════════════════════════════════════════ */
+.lw{padding:88px 0 96px;overflow:hidden}
+.lw-head{max-width:760px;margin:0 auto 44px;padding:0 20px;text-align:center}
+.lw h2{margin:0;font-size:32px;line-height:1.25;font-weight:700;letter-spacing:-.8px;color:var(--ink)}
+.lw h2 span{color:var(--tle-blue)}
+.lw-sub{margin:12px auto 0;font-size:16px;line-height:1.6;color:var(--ink-2)}
+/* "Bright cards" switch: only shown in dark mode */
+.lw-cardmode{display:none}
+html[data-theme="dark"] .lw-cardmode{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:6px 8px 6px 12px;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink-2);font:500 13px Inter,sans-serif;cursor:pointer;transition:border-color .15s,color .15s}
+.lw-cardmode:hover{color:var(--ink);border-color:#4A4A4A}
+.lw-cardmode:focus-visible{outline:2px solid var(--tle-blue);outline-offset:2px}
+.lw-cardmode svg{width:16px;height:16px}
+.lw-cardmode .sw{width:30px;height:18px;border-radius:999px;background:#3A3A3A;position:relative;transition:background .2s}
+.lw-cardmode .sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#D1D5DB;transition:transform .2s,background .2s}
+.lw-cardmode[aria-pressed="true"] .sw{background:var(--tle-blue)}
+.lw-cardmode[aria-pressed="true"] .sw::after{transform:translateX(12px);background:#fff}
+
+/* rows drift on their own and can be dragged, swiped, trackpad-scrolled or stepped with the arrows */
+.lw-rows{display:flex;flex-direction:column;gap:20px}
+.lw-rowwrap{position:relative}
+.lw-row{position:relative;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 64px,#000 calc(100% - 64px),transparent 100%);
+          mask-image:linear-gradient(to right,transparent 0,#000 64px,#000 calc(100% - 64px),transparent 100%)}
+.lw-row.dragging{cursor:grabbing}
+.lw-row.dragging .lw-card{pointer-events:none}
+.lw-track{display:flex;align-items:stretch;gap:20px;width:max-content;padding:6px 0;will-change:transform}
+.lw-arrow{position:absolute;top:50%;z-index:2;width:44px;height:44px;margin-top:-22px;border-radius:999px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18);
+  opacity:0;transform:scale(.92);transition:opacity .2s ease,transform .2s ease,color .15s,border-color .15s}
+.lw-arrow svg{width:18px;height:18px}
+.lw-arrow.prev{left:24px}
+.lw-arrow.next{right:24px}
+.lw-rowwrap:hover .lw-arrow,.lw-arrow:focus-visible{opacity:1;transform:none}
+.lw-arrow:hover{color:var(--link);border-color:var(--arrow-hover-line)}
+.lw-arrow:focus-visible{outline:2px solid var(--tle-blue);outline-offset:2px}
+@media (hover:none){.lw-arrow{display:none}}
+
+/* card: same family as the site's testimonial cards (white, 24px radius, hairline border, soft shadow).
+   Width is fixed at 340px: each post's text was measured to end on a complete sentence at this width. */
+.lw-card{flex:0 0 auto;width:340px;height:356px;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
+  border-radius:24px;box-shadow:0 0 8px rgba(124,141,181,.12);padding:20px;overflow:hidden;transition:background-color .3s ease,border-color .3s ease,box-shadow .3s ease}
+.lw-name,.lw-course,.lw-text,.lw-media,.lw-av{transition:color .3s ease,background-color .3s ease,border-color .3s ease}
+.lw-who{display:flex;align-items:center;gap:12px}
+.lw-av{width:40px;height:40px;border-radius:999px;flex:0 0 auto;object-fit:cover;background:var(--ph-bg)}
+.lw-av.ph{display:grid;place-items:center;font-weight:600;font-size:16px;color:var(--ph-ink)}
+.lw-id{min-width:0;flex:1}
+.lw-name{font-size:16px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lw-course{margin-top:2px;font-size:12px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lw-li{flex:0 0 auto;width:28px;height:28px;border-radius:6px;display:grid;place-items:center;transition:transform .15s ease,box-shadow .15s ease}
+.lw-li svg{width:24px;height:24px;display:block}
+.lw-li:hover,.lw-li:focus-visible{transform:scale(1.1);box-shadow:0 4px 12px rgba(10,102,194,.3);outline:none}
+.lw-text{flex:0 0 auto;margin:14px 0 0;font-size:14px;line-height:21px;color:var(--ink-2);white-space:pre-line;overflow-wrap:anywhere;
+  display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;-webkit-line-clamp:12}
+.lw-card.img .lw-text{-webkit-line-clamp:6}
+.lw-text .tag{color:var(--tag);font-weight:500}
+.lw-media{flex:1 1 0;min-height:104px;margin-top:14px;border-radius:12px;overflow:hidden;border:1px solid var(--media-line);background:var(--media-bg)}
+.lw-media img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;-webkit-user-drag:none;pointer-events:none}
+.lw-media img[data-tone="light"]{filter:var(--img-filter)}
+
+.lw-note{text-align:center;margin:40px auto 0;padding:0 20px;font-size:14px;color:var(--muted)}
+.lw-note a{color:var(--link);font-weight:600;text-decoration:none}
+
+@media (max-width:640px){
+  .lw{padding:64px 0 72px}
+  .lw h2{font-size:26px}
+  .lw-sub{font-size:15px}
+  .lw-row{-webkit-mask-image:none;mask-image:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="brand" href="#"><img src="assets/tle-logo.svg" alt="">TLE Eliminators</a>
+  <div class="links"><a href="#">TLE Prime</a><a href="#">CP-31 Sheet</a><a href="#">Contest Tracker</a><a href="#">CP Digest</a></div>
+  <div class="cta"><button class="theme-btn" type="button" aria-label="Toggle dark mode" onclick="(() => { const d = document.documentElement, t = d.dataset.theme === 'dark' ? 'light' : 'dark'; d.dataset.theme = t; localStorage.setItem('lw-theme', t); })()"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2 12h2.2M19.8 12H22M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg></button><a class="btn btn-outline" href="#"><img src="assets/tle-logo.svg" alt="" width="14" height="14">Dashboard</a><a class="btn btn-solid" href="#">Login</a></div>
+</nav>
+
+<!-- ═══ Our Testimonials section: copy from here … ═══ -->
+<section class="lw" id="testimonials" aria-labelledby="lw-title">
+  <div class="lw-head">
+    <h2 id="lw-title">Our <span>Testimonials</span></h2>
+    <p class="lw-sub">What our students said about us</p>
+    <button class="lw-cardmode" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2 12h2.2M19.8 12H22M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg><span>Bright cards</span><i class="sw" aria-hidden="true"></i></button>
+  </div>
+  <div class="lw-rows" id="lw-rows"></div>
+  <p class="lw-note">Want to be here? Share your journey on LinkedIn and tag <a href="https://www.linkedin.com/company/tle-eliminators/" target="_blank" rel="noopener">TLE Eliminators</a>.</p>
+</section>
+<!-- ═══ … to here (plus the .lw-* CSS, posts.js and the script below) ═══ -->
+
+<footer class="page-foot">© 2026 Codelift Academy Private Limited · preview of the testimonials section</footer>
+
+<script src="posts.js"></script>
+<script>
+(() => {
+  const SPEED = 34;        // px/s of the automatic drift: slow enough to read
+  const RESUME = 2.2;      // seconds after the visitor lets go before the drift eases back in
+  const ROWS = 2;
+  const posts = window.LI_POSTS || [];
+
+  // dark mode card style: dark cards by default, "Bright cards" switch remembers the visitor's choice
+  const sec = document.getElementById('testimonials'), modeBtn = sec.querySelector('.lw-cardmode');
+  let saved = null; try { saved = localStorage.getItem('lw-cards'); } catch (e) {}
+  sec.dataset.cards = (new URLSearchParams(location.search).get('cards') || saved) === 'light' ? 'light' : 'dark';
+  const paintMode = () => modeBtn.setAttribute('aria-pressed', String(sec.dataset.cards === 'light'));
+  modeBtn.addEventListener('click', () => {
+    sec.dataset.cards = sec.dataset.cards === 'light' ? 'dark' : 'light';
+    try { localStorage.setItem('lw-cards', sec.dataset.cards); } catch (e) {}
+    paintMode();
+  });
+  paintMode();
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  // the student's own words; hashtags coloured like LinkedIn
+  const postHTML = t => esc(t).replace(/(^|\s)(#[\p{L}\p{N}_]+)/gu, '$1<span class="tag">$2</span>');
+  const LI = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="#fff" d="M7.1 9.6h2.6V18H7.1zM8.4 5.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3M11.3 9.6h2.5v1.15h.04c.35-.66 1.2-1.36 2.47-1.36 2.64 0 3.13 1.74 3.13 4V18h-2.6v-4.07c0-.97-.02-2.22-1.35-2.22-1.36 0-1.57 1.06-1.57 2.15V18h-2.62z"/></svg>';
+  const CHEV = d => `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+
+  const media = p => {
+    if (!p.image) return '';
+    const style = `object-fit:${p.imageFit || 'cover'};object-position:${p.imagePos || '50% 30%'}`;
+    return `<div class="lw-media"${p.imageBg ? ` style="background:${esc(p.imageBg)};border-color:${esc(p.imageBg)}"` : ''}><img src="${esc(p.image)}" alt="" loading="lazy" decoding="async" draggable="false" data-tone="${esc(p.imageTone || 'light')}" style="${style}"></div>`;
+  };
+  const card = (p, hidden) => `
+    <article class="lw-card${p.image ? ' img' : ''}"${hidden ? ' aria-hidden="true"' : ''}>
+      <div class="lw-who">
+        ${p.avatar ? `<img class="lw-av" src="${esc(p.avatar)}" alt="" loading="lazy" decoding="async" draggable="false">` : `<span class="lw-av ph" aria-hidden="true">${esc(p.name[0] || '?')}</span>`}
+        <div class="lw-id"><div class="lw-name">${esc(p.name)}</div><div class="lw-course">${esc(p.course)}</div></div>
+        <a class="lw-li" href="${esc(p.url)}" target="_blank" rel="noopener" draggable="false"${hidden ? ' tabindex="-1"' : ''} aria-label="Open ${esc(p.name)}'s post on LinkedIn">${LI}</a>
+      </div>
+      <p class="lw-text">${postHTML(p.text)}</p>
+      ${media(p)}
+    </article>`;
+
+  // deal posts into rows alternately; each row holds its cards twice so it can loop forever
+  const rows = Array.from({ length: ROWS }, () => []);
+  posts.forEach((p, i) => rows[i % ROWS].push(p));
+  const wrap = document.getElementById('lw-rows');
+  wrap.innerHTML = rows.map(r => `
+    <div class="lw-rowwrap">
+      <button class="lw-arrow prev" type="button" aria-label="Scroll testimonials left">${CHEV('M10 3L5 8l5 5')}</button>
+      <div class="lw-row"><div class="lw-track">${r.map(p => card(p, false)).join('')}${r.map(p => card(p, true)).join('')}</div></div>
+      <button class="lw-arrow next" type="button" aria-label="Scroll testimonials right">${CHEV('M6 3l5 5-5 5')}</button>
+    </div>`).join('');
+
+  // ── motion: one offset per row, drawn with translate3d (sub-pixel smooth, no jitter) ──
+  const state = [...wrap.querySelectorAll('.lw-rowwrap')].map((rw, i) => ({
+    rw, row: rw.querySelector('.lw-row'), track: rw.querySelector('.lw-track'),
+    dir: i % 2 ? -1 : 1,            // row 1 drifts left, row 2 drifts right
+    x: 0, half: 1, speed: 0,        // offset, loop length, current drift speed (eased)
+    hover: false, focus: false, idle: 0, fling: 0, tween: null, drag: null, suppress: false,
+  }));
+  const loop = (x, h) => ((x % h) + h) % h;
+  const measure = () => state.forEach((s, i) => {
+    const old = s.half; s.half = Math.max(1, s.track.scrollWidth / 2);
+    s.x = old > 1 ? s.x * s.half / old : s.half * (i % 2 ? 0.42 : 0.04);   // rows start out of step
+  });
+  const step = s => { const c = s.track.querySelector('.lw-card'); return c ? c.getBoundingClientRect().width + 20 : 360; };
+  const hold = s => { s.idle = RESUME; s.speed = 0; };
+
+  let last = performance.now(), visible = true;
+  const frame = now => {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (visible) for (const s of state) {
+      if (s.tween) {                                   // arrow button: ease to the next card
+        const k = Math.min(1, (now - s.tween.t0) / s.tween.ms), e = 1 - Math.pow(1 - k, 3);
+        s.x = s.tween.from + (s.tween.to - s.tween.from) * e;
+        if (k === 1) { s.tween = null; hold(s); }
+      } else if (s.drag) {
+        /* offset follows the pointer (see pointermove) */
+      } else if (Math.abs(s.fling) > 8) {              // glide after a drag or swipe, slowing down
+        s.x += s.fling * dt; s.fling *= Math.pow(0.04, dt);
+        if (Math.abs(s.fling) <= 8) { s.fling = 0; hold(s); }
+      } else {
+        if (s.idle > 0) s.idle -= dt;
+        const target = (reduceMotion || s.hover || s.focus || s.idle > 0) ? 0 : SPEED;
+        s.speed += (target - s.speed) * Math.min(1, dt * 2.5);   // drift eases in and out, never jumps
+        s.x += s.dir * s.speed * dt;
+      }
+      s.x = loop(s.x, s.half);
+      s.track.style.transform = `translate3d(${-s.x}px,0,0)`;
+    }
+    requestAnimationFrame(frame);
+  };
+
+  state.forEach(s => {
+    const { rw, row } = s;
+    rw.addEventListener('mouseenter', () => { s.hover = true; });
+    rw.addEventListener('mouseleave', () => { s.hover = false; });
+    rw.addEventListener('focusin', () => { s.focus = true; });
+    rw.addEventListener('focusout', () => { s.focus = false; });
+
+    // arrows: one card at a time, smoothly
+    rw.querySelector('.prev').addEventListener('click', () => { s.fling = 0; s.tween = { from: s.x, to: s.x - step(s), t0: performance.now(), ms: 520 }; });
+    rw.querySelector('.next').addEventListener('click', () => { s.fling = 0; s.tween = { from: s.x, to: s.x + step(s), t0: performance.now(), ms: 520 }; });
+
+    // drag with the mouse, swipe with a finger (vertical swipes still scroll the page)
+    row.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      s.drag = { id: e.pointerId, x0: e.clientX, sx: s.x, moved: false, pts: [[e.timeStamp, e.clientX]] };
+      s.tween = null; s.fling = 0; s.speed = 0;
+    });
+    row.addEventListener('pointermove', e => {
+      const d = s.drag; if (!d || e.pointerId !== d.id) return;
+      const dx = e.clientX - d.x0;
+      if (!d.moved && Math.abs(dx) > 6) { d.moved = true; row.setPointerCapture(e.pointerId); row.classList.add('dragging'); }
+      if (d.moved) { s.x = d.sx - dx; d.pts.push([e.timeStamp, e.clientX]); if (d.pts.length > 6) d.pts.shift(); }
+    });
+    const release = e => {
+      const d = s.drag; if (!d || e.pointerId !== d.id) return;
+      s.drag = null;
+      if (d.moved) {
+        const a = d.pts[0], b = d.pts[d.pts.length - 1], secs = (b[0] - a[0]) / 1000;
+        s.fling = secs > 0 && e.type !== 'pointercancel' ? Math.max(-2600, Math.min(2600, -(b[1] - a[1]) / secs)) : 0;
+        if (!s.fling) hold(s);
+        row.classList.remove('dragging');
+        s.suppress = true; setTimeout(() => { s.suppress = false; }, 0);   // a drag is not a click
+      }
+    };
+    row.addEventListener('pointerup', release);
+    row.addEventListener('pointercancel', release);
+    row.addEventListener('click', e => { if (s.suppress) { e.preventDefault(); e.stopPropagation(); } }, true);
+
+    // trackpad sideways swipe, or Shift + mouse wheel; plain vertical wheel keeps scrolling the page
+    row.addEventListener('wheel', e => {
+      const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+      if (!dx) return;
+      e.preventDefault();
+      s.tween = null; s.fling = 0;
+      s.x += dx * (e.deltaMode === 1 ? 32 : 1);
+      hold(s);
+    }, { passive: false });
+  });
+
+  // only animate while the section is on screen
+  new IntersectionObserver(es => { visible = es.some(x => x.isIntersecting); }).observe(wrap);
+  measure(); addEventListener('resize', measure); document.fonts && document.fonts.ready.then(measure);
+  requestAnimationFrame(t => { last = t; requestAnimationFrame(frame); });
+})();
+</script>
+</body>
+</html>

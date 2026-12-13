@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 540">
+  <!-- Vector redraw of the TLE Eliminators mark (source: tle-eliminators.com) -->
+  <rect width="540" height="540" rx="64" fill="#050A30"/>
+  <g transform="translate(74 74)">
+    <rect x="0" y="0" width="391" height="78" rx="6" fill="#00EEBC"/>
+    <rect x="0" y="0" width="78" height="391" rx="6" fill="#0088EF"/>
+    <rect x="157" y="157" width="77" height="234" rx="6" fill="#0088EF"/>
+    <rect x="313" y="157" width="78" height="77" rx="6" fill="#00EEBC"/>
+    <rect x="157" y="313" width="234" height="78" rx="6" fill="#00EEBC"/>
+  </g>
+</svg>

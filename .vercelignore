@@ -1,0 +1,6 @@
+preview-*.png
+compare-*.png
+.DS_Store
+.env*
+.vercel
+README.md
